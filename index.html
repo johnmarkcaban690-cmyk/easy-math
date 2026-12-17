@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="EASY MATH - Interactive Mathematics Learning Assistant">
+    <title>EASY MATH | Learning Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="easy-math-icon-192.png">
+
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EASY MATH</h2>
+                <small>Learning Assistant</small>
+            </div>
+        </div>
+
+        <nav>
+            <p class="nav-label">MENU</p>
+            <button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+            <button class="nav-link" data-page="calculator">🧮 Calculator</button>
+            <button class="nav-link" data-page="lessons">📚 Math Lessons</button>
+            <button class="nav-link" data-page="exercises">✏️ Exercises</button>
+            <button class="nav-link" data-page="progress">📊 My Progress</button>
+
+            <p class="nav-label">OTHERS</p>
+            <button class="nav-link" data-page="settings">⚙️ Settings</button>
+            <button class="nav-link" data-page="about">ℹ️ About</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Learn Math Easily!</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Welcome to your mathematics learning space.</p>
+            </div>
+            <div class="topbar-label">EASY MATH</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="welcome-card">
+                <div>
+                    <h1>Welcome to EASY MATH!</h1>
+                    <p>Improve your mathematics skills through simple lessons and activities.</p>
+                    <button class="primary-btn" data-go="lessons">Start Learning</button>
+                </div>
+                <div class="welcome-symbol">∑</div>
+            </div>
+
+            <h3 class="section-heading">Your Learning Overview</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Completed Lessons</span>
+                    <h2 id="lesson-stat">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Exercises Completed</span>
+                    <h2 id="exercise-stat">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Correct Answers</span>
+                    <h2 id="correct-stat">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Average Score</span>
+                    <h2 id="average-stat">0%</h2>
+                </div>
+            </div>
+
+            <h3 class="section-heading">Basic Mathematics</h3>
+
+            <div class="operation-grid">
+                <button class="operation-card" data-go="lessons">
+                    <span>＋</span>
+                    <h3>Addition</h3>
+                    <p>Learn how to add numbers.</p>
+                </button>
+
+                <button class="operation-card" data-go="lessons">
+                    <span>−</span>
+                    <h3>Subtraction</h3>
+                    <p>Learn how to subtract numbers.</p>
+                </button>
+
+                <button class="operation-card" data-go="lessons">
+                    <span>×</span>
+                    <h3>Multiplication</h3>
+                    <p>Learn how to multiply numbers.</p>
+                </button>
+
+                <button class="operation-card" data-go="lessons">
+                    <span>÷</span>
+                    <h3>Division</h3>
+                    <p>Learn how to divide numbers.</p>
+                </button>
+            </div>
+
+            <h3 class="section-heading">Recent Activity</h3>
+            <div class="content-card" id="recent-activity">
+                <p>No activities yet. Start learning to see your progress here.</p>
+            </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section class="page" id="calculator">
+            <div class="content-card">
+                <h2>Math Calculator</h2>
+                <p>Enter two numbers and choose an operation.</p>
+
+                <div class="calculator-form">
+                    <label for="number-one">First Number</label>
+                    <input type="number" id="number-one" placeholder="Enter first number">
+
+                    <label for="math-operation">Operation</label>
+                    <select id="math-operation">
+                        <option value="add">Addition (+)</option>
+                        <option value="subtract">Subtraction (−)</option>
+                        <option value="multiply">Multiplication (×)</option>
+                        <option value="divide">Division (÷)</option>
+                    </select>
+
+                    <label for="number-two">Second Number</label>
+                    <input type="number" id="number-two" placeholder="Enter second number">
+
+                    <div class="button-group">
+                        <button class="primary-btn" id="calculate-btn">Calculate</button>
+                        <button class="secondary-btn" id="clear-calculator">Clear</button>
+                    </div>
+
+                    <div class="answer-box">
+                        <span>YOUR ANSWER</span>
+                        <h2 id="answer">0</h2>
+                    </div>
+
+                    <div id="solution" class="solution-box">
+                        Enter your numbers to see the solution.
+                    </div>
+
+                    <button class="secondary-btn" id="read-answer">🔊 Read Answer</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LESSONS -->
+        <section class="page" id="lessons">
+            <h2 class="section-heading">Basic Mathematics Lessons</h2>
+            <div class="lesson-grid">
+
+                <article class="content-card">
+                    <span class="lesson-symbol">＋</span>
+                    <h3>Addition</h3>
+                    <p>Addition means combining two or more numbers to find their total.</p>
+                    <strong>Example: 5 + 3 = 8</strong>
+                    <button class="primary-btn lesson-read" data-text="Addition means combining numbers. Five plus three equals eight.">🔊 Read Lesson</button>
+                </article>
+
+                <article class="content-card">
+                    <span class="lesson-symbol">−</span>
+                    <h3>Subtraction</h3>
+                    <p>Subtraction means taking one number away from another.</p>
+                    <strong>Example: 9 − 4 = 5</strong>
+                    <button class="primary-btn lesson-read" data-text="Subtraction means taking away. Nine minus four equals five.">🔊 Read Lesson</button>
+                </article>
+
+                <article class="content-card">
+                    <span class="lesson-symbol">×</span>
+                    <h3>Multiplication</h3>
+                    <p>Multiplication is repeated addition of equal groups.</p>
+                    <strong>Example: 4 × 3 = 12</strong>
+                    <button class="primary-btn lesson-read" data-text="Multiplication is repeated addition. Four times three equals twelve.">🔊 Read Lesson</button>
+                </article>
+
+                <article class="content-card">
+                    <span class="lesson-symbol">÷</span>
+                    <h3>Division</h3>
+                    <p>Division means sharing a number into equal groups.</p>
+                    <strong>Example: 12 ÷ 3 = 4</strong>
+                    <button class="primary-btn lesson-read" data-text="Division means sharing equally. Twelve divided by three equals four.">🔊 Read Lesson</button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- EXERCISES -->
+        <section class="page" id="exercises">
+            <div class="content-card">
+                <h2>Mathematics Exercises</h2>
+                <p>Practice your skills by answering the questions.</p>
+
+                <label for="exercise-operation">Choose Operation</label>
+                <select id="exercise-operation">
+                    <option value="add">Addition</option>
+                    <option value="subtract">Subtraction</option>
+                    <option value="multiply">Multiplication</option>
+                    <option value="divide">Division</option>
+                </select>
+
+                <label for="exercise-difficulty">Choose Difficulty</label>
+                <select id="exercise-difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+
+                <button class="primary-btn" id="start-exercise">Start Exercise</button>
+
+                <div id="quiz-area" hidden>
+                    <p id="question-progress"></p>
+                    <div class="quiz-question" id="quiz-question"></div>
+                    <div id="quiz-options" class="quiz-options"></div>
+                    <p id="quiz-feedback"></p>
+                    <button class="primary-btn" id="next-question" hidden>Next Question</button>
+                </div>
+
+                <div id="quiz-result" hidden></div>
+            </div>
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="page" id="progress">
+            <div class="content-card">
+                <h2>My Learning Progress</h2>
+                <p>Your learning records are stored on this device.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Lessons</span>
+                        <h2 id="progress-lessons">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Exercises</span>
+                        <h2 id="progress-exercises">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Correct Answers</span>
+                        <h2 id="progress-correct">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Average Score</span>
+                        <h2 id="progress-average">0%</h2>
+                    </div>
+                </div>
+
+                <h3>Activity History</h3>
+                <div id="activity-history">
+                    <p>No recorded activities yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+            <div class="content-card">
+                <h2>Settings</h2>
+
+                <label for="voice-language">Voice Language</label>
+                <select id="voice-language">
+                    <option value="en-US">English</option>
+                    <option value="fil-PH">Filipino</option>
+                </select>
+
+                <label class="setting-option">
+                    <input type="checkbox" id="voice-enabled" checked>
+                    Enable Voice Assistance
+                </label>
+
+                <label for="text-size">Text Size</label>
+                <select id="text-size">
+                    <option value="normal">Normal</option>
+                    <option value="large">Large</option>
+                    <option value="larger">Extra Large</option>
+                </select>
+
+                <button class="primary-btn" id="save-settings">Save Settings</button>
+                <button class="danger-btn" id="reset-progress">Reset All Progress</button>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page" id="about">
+            <div class="content-card">
+                <h2>About EASY MATH</h2>
+                <p><strong>EASY MATH – Interactive Mathematics Learning Assistant</strong> is a simple educational web application designed to help learners understand basic mathematical operations.</p>
+
+                <h3>Mission</h3>
+                <p>To make mathematics learning easier, more accessible, and more enjoyable through interactive activities and simple explanations.</p>
+
+                <h3>Objectives</h3>
+                <ul>
+                    <li>Provide simple lessons about basic mathematics.</li>
+                    <li>Help learners solve mathematical problems.</li>
+                    <li>Provide interactive exercises and quizzes.</li>
+                    <li>Support learning through voice assistance.</li>
+                    <li>Track learners' practice progress.</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>© 2026 EASY MATH | Interactive Mathematics Learning Assistant</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/progress.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("EASY MATH is ready for offline use."))
+            .catch(error => console.error("Service Worker error:", error));
+    });
+}
+</script>
