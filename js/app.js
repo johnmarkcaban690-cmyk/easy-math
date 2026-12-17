@@ -1,21 +1,16 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     const navButtons = document.querySelectorAll("[data-page]");
+    const goButtons = document.querySelectorAll("[data-go]");
     const pages = document.querySelectorAll(".page");
-    const menuToggle = document.getElementById("menu-toggle");
     const sidebar = document.querySelector(".sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+    const pageTitle = document.getElementById("page-title");
 
-    // PAGE NAVIGATION
     function showPage(pageName) {
         pages.forEach(page => {
-            page.classList.remove("active");
+            page.classList.toggle("active", page.id === pageName);
         });
-
-        const selectedPage = document.getElementById(pageName);
-
-        if (selectedPage) {
-            selectedPage.classList.add("active");
-        }
 
         navButtons.forEach(button => {
             button.classList.toggle(
@@ -24,15 +19,23 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
-        // Close sidebar on mobile after selecting a page
-        if (sidebar) {
-            sidebar.classList.remove("show");
+        if (pageTitle) {
+            const selectedButton = document.querySelector(
+                `[data-page="${pageName}"]`
+            );
+
+            pageTitle.textContent = selectedButton
+                ? selectedButton.textContent.trim()
+                : pageName.charAt(0).toUpperCase() + pageName.slice(1);
         }
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        if (sidebar) sidebar.classList.remove("show");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        if (window.Progress) {
+            Progress.updateDashboard();
+        }
     }
 
     navButtons.forEach(button => {
@@ -41,18 +44,17 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // MOBILE MENU
+    goButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            showPage(button.dataset.go);
+        });
+    });
+
     if (menuToggle && sidebar) {
         menuToggle.addEventListener("click", () => {
             sidebar.classList.toggle("show");
         });
     }
 
-    // INITIAL PAGE
     showPage("dashboard");
-
-    // UPDATE DASHBOARD STATISTICS
-    if (window.Progress) {
-        Progress.updateDashboard();
-    }
 });
